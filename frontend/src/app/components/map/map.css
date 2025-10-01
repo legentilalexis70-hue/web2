@@ -1,0 +1,6 @@
+.mapRows{
+    display: flex;
+    flex-direction: column; /* Stacks rows vertically */
+    justify-content: center;
+    align-items: center;
+}
