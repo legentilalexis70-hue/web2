@@ -14,4 +14,7 @@ export class Map {
   rows: number[] = Array(this.mapService.nbRows).fill(0).map((_, i) => i);//list of nb rows incrementing element [0,1,2,...]
   columns: number[] = Array(this.mapService.nbColumns).fill(0).map((_, i) => i);
 
+  constructor(){
+    this.mapService.generateRandomMap()
+  }
 }
