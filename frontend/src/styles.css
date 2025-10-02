@@ -1,1 +1,13 @@
 /* You can add global styles to this file, and also import other style files */
+html, body {
+    /* Prevents content from generating scrollbars horizontally and vertically */
+    overflow: hidden;
+
+    /* The most critical lines: remove default browser spacing */
+    margin: 0;
+    padding: 0;
+    
+    /* Ensure the body takes up the full size of the viewport */
+    width: 100%;
+    height: 100%;
+}

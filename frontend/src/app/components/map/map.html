@@ -1,12 +1,10 @@
 <div class="map">
     @for (row of rows; track row; let i = $index) {<!--https://angular.fr/template-syntax/for-->
-        <div>
-            @for (col of columns; track col; let j = $index) {
-                <app-tile class="tile" [i]="i" [j]="j"></app-tile>
-                <!--col will contain the actual element from list columns, and i will be its index-->
-                <!--[i]="i" assign i value from the loop to the i variable from Tile-->
-                <!--[attr.data-row]="i" will add an attribute data-row to each created tile,which value will be the current i-->
-            }
-        </div>
+        @for (col of columns; track col; let j = $index) {
+            <app-tile [i]="i" [j]="j"></app-tile>
+            <!--col will contain the actual element from list columns, and i will be its index-->
+            <!--[i]="i" assign i value from the loop to the i variable from Tile-->
+            <!--[attr.data-row]="i" will add an attribute data-row to each created tile,which value will be the current i-->
+        }
     }
 </div>

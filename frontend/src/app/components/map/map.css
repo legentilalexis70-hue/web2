@@ -1,6 +1,6 @@
-.mapRows{
+.map{
     display: flex;
-    flex-direction: column; /* Stacks rows vertically */
-    justify-content: center;
-    align-items: center;
+    position: relative;/*so it will be the origin for the position absolute of it children*/
+    top: 30px; 
+    left: 50%; 
 }
