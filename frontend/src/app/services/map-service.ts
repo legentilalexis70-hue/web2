@@ -1,35 +1,64 @@
 import { Injectable,signal} from '@angular/core';
+import { TileModel,TileType,AnimalType } from '../models/tile-model';
 
-enum MapTile {
-  PLAIN = 'plain',
-  TREE = 'tree',
-  WATER = 'water',
-}
 
 @Injectable({
   providedIn: 'root'
 })
 export class MapService {
-  nbRows: number = 10;
-  nbColumns: number = 10;
-  mapGrid = signal<MapTile[][]>([]);
-  
-  private availableTiles: MapTile[] = [MapTile.PLAIN, MapTile.TREE, MapTile.WATER];
+  nbRows: number = 8;
+  nbColumns: number = 8;
+  mapGrid = signal<TileModel[][]>([]);
 
-  generateRandomMap(): void {
-    const newGrid: MapTile[][]=[]
+  generateDefaultMap(): void {//MUST BE CALLED FIRST SO THE TILES BIND TO THE ELEMENT ONCE THEY ARE
+    const newGrid: TileModel[][]=[]
 
     for (let i = 0; i < this.nbRows; i++) {
-      const row: MapTile[] = [];
+      const row: TileModel[] = [];
       
       for (let j = 0; j < this.nbColumns; j++) {
-        const randomIndex = Math.floor(Math.random() * this.availableTiles.length);
-        const randomTile = this.availableTiles[randomIndex];
-        row.push(randomTile);
+        const defaultTile = new TileModel(i,j,TileType.PLAIN,AnimalType.EMPTY);
+        row.push(defaultTile);
       }
       newGrid.push(row);
     }
     this.mapGrid.set(newGrid)
+  }
+
+  generateRandomMap(): void {
+    const newGrid: TileModel[][]=[]
+
+    for (let i = 0; i < this.nbRows; i++) {
+      const row: TileModel[] = [];
+      
+      for (let j = 0; j < this.nbColumns; j++) {
+        let random1 = Math.floor(Math.random() * TileModel.tileTypeValues.length);
+        const randomTile = new TileModel(i,j,TileModel.tileTypeValues[random1],AnimalType.EMPTY);
+        row.push(randomTile);
+      }
+      newGrid.push(row);
+    }
+    this.mapGrid.set(newGrid);
+  }
+
+  editTile(tileModel:TileModel): void {
+    const newGrid: TileModel[][]=[]
+
+    for (let i = 0; i < this.nbRows; i++) {
+      const row: TileModel[] = [];
+      
+      for (let j = 0; j < this.nbColumns; j++) {
+        if (tileModel.i==i && tileModel.j==j){
+          row.push(tileModel);
+        }else{
+          let sameTile = this.mapGrid()[i][j];
+          row.push(sameTile);
+        }
+        
+      }
+      newGrid.push(row);
+    }
+    this.mapGrid.set(newGrid);
   }
    
 }

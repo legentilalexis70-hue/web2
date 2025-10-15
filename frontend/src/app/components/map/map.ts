@@ -1,6 +1,7 @@
 import { Component,inject} from '@angular/core';
 import { Tile } from '../tile/tile';
 import { MapService } from '../../services/map-service';
+import { TileModel, TileType,AnimalType } from '../../models/tile-model';
 
 @Component({
   selector: 'app-map',
@@ -15,6 +16,10 @@ export class Map {
   columns: number[] = Array(this.mapService.nbColumns).fill(0).map((_, i) => i);
 
   constructor(){
+    //this.mapService.generateDefaultMap();
     this.mapService.generateRandomMap()
+    setTimeout(()=>{
+      this.mapService.editTile(new TileModel(5,5,TileType.PLAIN,AnimalType.BEAR));
+    }, 3000);//check if display is updated
   }
 }
