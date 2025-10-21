@@ -1,0 +1,112 @@
+openapi: 3.1.0
+info:
+  title: projet web 2025 REST/angular
+  description: |-
+    Intro au dev d'un back-end REST en Java avec Spring et OpenAPI
+  version: 2024.0.0
+servers:
+  - url: "http://localhost:8080/api"
+
+paths:
+    /v1/public/map/{name}:
+        get:
+          parameters:
+              - name: name
+                in: path
+                required: true
+                schema:
+                    type: string
+          responses:
+              '200':
+                description: map loaded successfuly
+                content:
+                  application/json:
+                    schema:
+                      $ref: '#/components/schemas/GameDTO'
+              '400':
+                description: bad request
+              '404':
+                description: map not found
+
+    /v1/public/map/save: 
+        post:
+          requestBody:
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/GameDTO'
+          responses:
+              '200':
+                description: map saved successfully
+              '400':
+                description: bad request
+        
+        put:
+          requestBody:
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/GameDTO'
+          responses:
+              '200':
+                description: map updtated successfully
+              '400':
+                description: bad request
+              '404':
+                description: map not found
+
+    
+
+components:
+  schemas:
+    GameDTO:
+      type: object
+      properties:
+        name:
+          type: string
+          examples: ["testMap"]
+        map:
+          type: array
+          items:
+            type: array
+            items:
+              $ref: "#/components/schemas/TileModel"
+        score:
+          type: integer
+          examples: [0]
+        turn:
+          type: integer
+          examples: [0]
+
+    TileType:
+      type: string
+      enum:
+        - PLAIN
+        - TREE
+        - WATER
+    AnimalType:
+      type: string
+      enum:
+        - EMPTY
+        - BEAR
+        - FISH
+        - FOX
+
+    TileModel:
+      type: object
+      required:
+        - i
+        - j
+        - type
+        - animal
+      properties:
+        i:
+          type: integer
+          minimum: 0
+        j:
+          type: integer
+          minimum: 0
+        type:
+          $ref: '#/components/schemas/TileType'
+        animal:
+          $ref: '#/components/schemas/AnimalType'
