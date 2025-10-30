@@ -1,0 +1,30 @@
+@startuml
+
+class GameControler {
+  + create(instance: GameDTO): void //POST qui permet de sauvergarder la nouvelle grille généré dans le frontend
+  
+  + get(name: String): Optional<GameDTO> //GET 
+  + save(instance: GameDTO): void //PUT
+ }
+class GameDTO{
+  - name:String
+  - mapGrid:TileModel[][]
+  - score:int
+  - turn:int
+}
+
+interface GameCrudRepository<GameDTO, String> {
+  + findById(name: String): Optional<GameDTO>
+  + save(instance: GameDTO): GameDTO
+}
+
+class GameService {
+  + createGame(initial_instance: GameDTO): void
+  + getGame(name: String): Optional<GameDTO> 
+  + saveGame(instance: GameDTO): boolean
+}
+GameService ..> GameCrudRepository : uses
+GameControler ..> GameService : uses
+GameControler ..> GameDTO : uses
+
+@enduml
