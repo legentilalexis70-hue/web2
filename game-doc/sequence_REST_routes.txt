@@ -1,0 +1,58 @@
+@startuml
+
+participant "Front" as F
+participant "Controller" as C
+participant "Service" as S
+participant "Repository" as R
+
+F -> C: send HTTP request (POST /map/save)
+C -> S: createGame(GameDTO)
+S -> R: save(GameDTO)
+R --> S: void
+S --> C: void
+C --> F: HTTP 200 MAP SUCCESSFULLY SAVED
+
+@enduml
+@startuml
+
+participant "Front" as F
+participant "Controller" as C
+participant "Service" as S
+participant "Repository" as R
+
+F -> C: send HTTP request (GET /map/{name})
+C -> S: getGame(name)
+S -> R: findById(name)
+R --> S: Optional<GameDTO>
+S --> C: Optional<GameDTO>
+
+alt gameDTO does not exist
+   C --> F: HTTP 404 NOT FOUND
+else 
+   C --> F: HTTP 200 MAP LOADED SUCCESSFULLY + JSON response
+end
+
+@enduml
+@startuml
+title Example: sequence for REST routes
+
+participant "Front" as F
+participant "Controller" as C
+participant "Service" as S
+participant "Repository" as R
+
+F -> C: send HTTP request (PUT /map/save)
+C -> S: saveGame(GameDTO)
+S -> R: findById(name)
+R --> S: Optional<GameDTO>
+S -> R: save(GameDTO)
+
+S --> C: boolean: found
+
+alt gameDTO does not exist
+   C --> F: HTTP 404 NOT FOUND
+else 
+   C --> F: HTTP 200 MAP UPDATED SUCCESSFULLY
+end
+
+@enduml
