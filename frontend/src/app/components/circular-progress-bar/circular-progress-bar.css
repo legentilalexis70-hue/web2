@@ -1,0 +1,21 @@
+.container{
+    position: absolute;
+    top: 100px; 
+    left: 30px;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.circularProgressBar {
+    position: absolute;
+    width:200px;
+    height:200px;
+    border-radius: 50%;
+    --progress: 50%;
+
+    background: conic-gradient(#939191 0% var(--progress), #d5d5d5 var(--progress) 100%);
+    mask-image: radial-gradient(circle at center, transparent 0%, transparent 60%,black 60%,black);/*remove the center using a mask*/ /*for some reason max seem to be 70%(fully transparent)*/
+}
