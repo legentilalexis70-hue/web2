@@ -2,12 +2,13 @@ import { Component, inject, Signal, computed } from '@angular/core';
 import { Map } from '../map/map';
 import { CircularProgressBar } from '../circular-progress-bar/circular-progress-bar';
 import { UndoRedo } from '../undo-redo/undo-redo';
+import {AnimalList} from '../animal-list/animal-list';
 import { MapService } from '../../services/map-service';
 import { GameService } from '../../services/game-service';
 
 @Component({
   selector: 'app-game',
-  imports: [Map, CircularProgressBar, UndoRedo],
+  imports: [Map, CircularProgressBar, AnimalList, UndoRedo],
   templateUrl: './game.html',
   styleUrl: './game.css'
 })
