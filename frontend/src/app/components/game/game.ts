@@ -9,5 +9,4 @@ import { CircularProgressBar } from '../circular-progress-bar/circular-progress-
   styleUrl: './game.css'
 })
 export class Game {
-
 }

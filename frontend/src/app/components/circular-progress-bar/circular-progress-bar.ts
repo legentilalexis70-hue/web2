@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject, Signal, computed } from '@angular/core';
+import { GameService } from '../../services/game-service';
 
 @Component({
   selector: 'app-circular-progress-bar',
@@ -7,5 +8,13 @@ import { Component } from '@angular/core';
   styleUrl: './circular-progress-bar.css'
 })
 export class CircularProgressBar {
+  private gameService=inject(GameService);
 
+  progressPercentage:Signal<any>=computed(() => {
+    return this.gameService.score()+"%";
+  });
+
+  text:Signal<any>=computed(() => {
+    return "Score:<br>"+this.gameService.score()+"/"+this.gameService.maxScore()+"<br>Turn #"+this.gameService.turn();
+  });  
 }

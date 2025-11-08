@@ -1,4 +1,4 @@
 <div class="container">
-    <div class="circularProgressBar" [style.--progress]="'67%'"></div><!--binds progress css variable to another variable-->
-    <p style="position: absolute;">TEST</p>
+    <div class="circularProgressBar" [style.--progress]="progressPercentage()"></div><!--binds progress css variable to another variable-->
+    <p style="position: absolute; text-align: center; font-size: 25px;" [innerHtml]="text()">defaultText</p>
 </div>
