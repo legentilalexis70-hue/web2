@@ -1,12 +1,25 @@
-import { Component } from '@angular/core';
+import { Component, inject, Signal, computed } from '@angular/core';
 import { Map } from '../map/map';
 import { CircularProgressBar } from '../circular-progress-bar/circular-progress-bar';
+import { UndoRedo } from '../undo-redo/undo-redo';
+import { MapService } from '../../services/map-service';
+import { GameService } from '../../services/game-service';
 
 @Component({
   selector: 'app-game',
-  imports: [Map, CircularProgressBar],
+  imports: [Map, CircularProgressBar, UndoRedo],
   templateUrl: './game.html',
   styleUrl: './game.css'
 })
 export class Game {
+  private mapService=inject(MapService);
+  private gameService=inject(GameService);
+
+  mapName: Signal<any> = computed(() => {
+    return this.mapService.mapName();
+  });
+
+  username: Signal<any> = computed(() => {
+    return this.gameService.username();
+  });
 }

@@ -8,6 +8,7 @@ import { TileModel,TileType,AnimalType } from '../models/tile-model';
 export class MapService {
   nbRows: number = 8;
   nbColumns: number = 8;
+  mapName =signal<String>("defaultMapName");
   mapGrid = signal<TileModel[][]>([]);
 
   generateDefaultMap(): void {//MUST BE CALLED FIRST SO THE TILES BIND TO THE ELEMENT ONCE THEY ARE

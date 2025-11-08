@@ -11,7 +11,7 @@ import { TileModel,AnimalType } from '../../models/tile-model';
   styleUrl: './tile.css'
 })
 export class Tile {
-  private mapService=inject(MapService)
+  private mapService=inject(MapService);
   iAngularFor = input.required<number>();//these are NOT the tile coordinates //tiles coordinates stored in tile-model
   jAngularFor = input.required<number>();
   currentSrc:string=""

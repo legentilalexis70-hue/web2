@@ -1,0 +1,19 @@
+p{
+    font-family: Bodo;
+}
+
+.container{
+    position: absolute;
+    bottom: 100px; 
+    right: 200px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #eeedee;
+    border-style: solid;
+    border-width: 10px;
+    border-radius: 10px;
+    border-color: #eeedee;
+}
