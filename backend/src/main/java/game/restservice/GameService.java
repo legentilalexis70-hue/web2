@@ -38,4 +38,8 @@ public class GameService {
             return false;
         }
     }
+
+    public Iterable<GameDTO> getGamelist(){
+        return repository.findAll();
+    }
 }
