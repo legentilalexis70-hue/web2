@@ -1,10 +1,10 @@
 
-package game.restservice;
+package game.repository;
+import game.GameDTO;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
 @Repository
-interface GameCrudRepository extends CrudRepository<GameDTO, String> {
+public interface GameCrudRepository extends CrudRepository<GameDTO, String> {
 
 }
