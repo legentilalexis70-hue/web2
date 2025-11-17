@@ -24,7 +24,7 @@ public class GameService {
     }
 
     public boolean saveGame(GameDTO instance){
-        Optional<GameDTO> game=repository.findById(instance.getname());
+        Optional<GameDTO> game=repository.findById(instance.getName());
         if (game.isPresent()){
             repository.save(instance);
             return true;
