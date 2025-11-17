@@ -4,8 +4,7 @@ import javax.persistence.Column;
 import javax.persistence.Id;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
-
-import org.hibernate.annotations.Entity;
+import javax.persistence.*;
 
 
 
@@ -13,7 +12,6 @@ import org.hibernate.annotations.Entity;
 @Entity
 public class GameDTO {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private String name;
     @Column(columnDefinition = "TEXT")
     private String Mapgrid;
@@ -35,7 +33,16 @@ public class GameDTO {
     }
 
 
-    public String getname(){
+    public String getName(){
         return this.name;
+    }
+    public String getMapgrid(){
+        return this.Mapgrid;
+    }
+    public int getScore(){
+        return this.score;
+    }
+    public int getTurn(){
+        return this.turn;
     }
 }
