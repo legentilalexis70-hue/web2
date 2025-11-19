@@ -1,0 +1,20 @@
+<div class="container">
+    <p>Select a map to play with:</p>
+    <form>
+        <div>
+            <label>Generate a random map</label>
+            <input type="radio" name="mapSelection" (change)="onMapSelect('random')">
+        </div>
+        <div>
+            <label>Play with 'map1'</label>
+            <input type="radio" name="mapSelection" (change)="onMapSelect('random')">
+        </div>
+        <div>
+            <label>Play with 'map2'</label>
+            <input type="radio" name="mapSelection" (change)="onMapSelect('random')">
+        </div>
+    </form>
+    <p style="color: grey;">Click on a map item to launch the game with.</p>
+    <p style="margin: 0 0 0 20px; font-size: 12px;">Player name</p>
+    <input type="text" (change)="onChange($event)">
+</div>
