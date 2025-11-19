@@ -1,15 +1,29 @@
-button{
-    background-color: transparent;
-    border: none;
+p{
+    font-family: Bodo;
+    font-size: 30px;
+    transform:scale(1,0.5);
+    margin: 0;
+    align-content: center;;
     pointer-events: none;/*so the only way to click the buttons is with their displayed picture*/
+    display: none;/*hide by default*/
 }
 
 img {
     pointer-events: auto;
 }
 
+button{
+    background-color: transparent;
+    border: none;
+    pointer-events: none;/*so the only way to click the buttons is with their displayed picture*/
+}
+
 button:hover img {
   filter: brightness(120%);
+}
+
+button:hover p {/*only show when button hovered*/
+  display: block;
 }
 
 @keyframes growAnim {

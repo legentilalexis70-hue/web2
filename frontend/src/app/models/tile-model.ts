@@ -18,6 +18,7 @@ export class TileModel {
     constructor(
         public i:number=0,
         public j:number=0,
+        public tileScore:number=0,
         public type:TileType=TileType.PLAIN,
         public animal:AnimalType=AnimalType.EMPTY
     ){}
