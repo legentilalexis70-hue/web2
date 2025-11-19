@@ -18,7 +18,7 @@ export class MapService {
       const row: TileModel[] = [];
       
       for (let j = 0; j < this.nbColumns; j++) {
-        const defaultTile = new TileModel(i,j,TileType.PLAIN,AnimalType.EMPTY);
+        const defaultTile = new TileModel(i,j,0,TileType.PLAIN,AnimalType.EMPTY);
         row.push(defaultTile);
       }
       newGrid.push(row);
@@ -34,7 +34,7 @@ export class MapService {
       
       for (let j = 0; j < this.nbColumns; j++) {
         let random1 = Math.floor(Math.random() * TileModel.tileTypeValues.length);
-        const randomTile = new TileModel(i,j,TileModel.tileTypeValues[random1],AnimalType.EMPTY);
+        const randomTile = new TileModel(i,j,0,TileModel.tileTypeValues[random1],AnimalType.EMPTY);
         row.push(randomTile);
       }
       newGrid.push(row);

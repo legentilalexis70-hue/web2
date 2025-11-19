@@ -15,6 +15,7 @@ export class Tile {
   iAngularFor = input.required<number>();//these are NOT the tile coordinates //tiles coordinates stored in tile-model
   jAngularFor = input.required<number>();
   currentSrc:string=""
+  currentTileScore=0;
   tileWidth:number=170//in iso view height is half the width
   tileSpacing:number=2
 
@@ -27,6 +28,7 @@ export class Tile {
   })
 
   constructor(){
+    
     effect(()=>{
 
       //CHANGE PICTURE
@@ -36,6 +38,11 @@ export class Tile {
       }else{
         this.currentSrc=temp.animal+".svg"
       }
+
+      //CHANGE SCORE
+      this.currentTileScore=temp.tileScore;
+
     })
+
   }
 }
