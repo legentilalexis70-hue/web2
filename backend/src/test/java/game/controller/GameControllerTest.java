@@ -42,7 +42,7 @@ public class GameControllerTest {
                 .content("""
                         {
                           "name": "testMap",
-                          "map": [
+                          "MapGrid": [
                             [
                               {
                                 "i": 0,

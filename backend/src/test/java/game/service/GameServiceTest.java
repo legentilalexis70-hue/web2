@@ -44,6 +44,7 @@ public class GameServiceTest {
         g3 = new GameDTO("Map3","",10,15);
     }
 
+   
     @Test()
     public void getGameTest() {
         // Configuring the mock so that a call to 'save' with 'todo' will return the same todo
