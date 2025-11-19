@@ -1,7 +1,7 @@
 export enum TileType {
   PLAIN = 'plain',
   TREE = 'tree',
-  WATER = 'water'
+  WATER = 'water'   
 }
 
 export enum AnimalType{
