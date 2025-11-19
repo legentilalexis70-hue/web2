@@ -4,6 +4,7 @@ import { MapService } from '../../services/map-service';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { lastValueFrom } from 'rxjs/internal/lastValueFrom';
+import { TileModel } from '../../models/tile-model';
 
 export interface Foo {
       name: string;
