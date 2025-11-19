@@ -1,16 +1,11 @@
-package game.restservice;
-import game.restservice.GameCrudRepository;
+package game.service;
 
 
-import com.fasterxml.jackson.databind.JsonMappingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import game.GameDTO;
+import game.repository.GameCrudRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
-import java.security.Principal;
 import java.util.*;
 
 @Service
@@ -29,7 +24,7 @@ public class GameService {
     }
 
     public boolean saveGame(GameDTO instance){
-        Optional<GameDTO> game=repository.findById(instance.getname());
+        Optional<GameDTO> game=repository.findById(instance.getName());
         if (game.isPresent()){
             repository.save(instance);
             return true;
@@ -37,5 +32,9 @@ public class GameService {
         else{
             return false;
         }
+    }
+
+    public Iterator<GameDTO> getGamelist(){
+        return repository.findAll().iterator();
     }
 }
