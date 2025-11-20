@@ -34,10 +34,11 @@ public class GameControllerTest {
 
     @MockBean
     private GameService service;
+    String baseUrl="/api/v1/public";
 
     @Test
     void createTest() throws Exception {
-        mvc.perform(post("/map/save")
+        mvc.perform(post(baseUrl+"/map/save")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
                         {
@@ -63,7 +64,7 @@ public class GameControllerTest {
         Mockito.when(service.getGame("Map"))
                 .thenReturn(Optional.of(new GameDTO("Map","",10,10)));
 
-        mvc.perform(MockMvcRequestBuilders.get("/map/Map"))
+        mvc.perform(MockMvcRequestBuilders.get(baseUrl+"/map/Map"))
                 .andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$.name", equalTo("Map")))
@@ -75,7 +76,7 @@ public class GameControllerTest {
         Mockito.when(service.getGame("Map"))
                 .thenReturn(Optional.empty());
 
-        mvc.perform(MockMvcRequestBuilders.get("/map/Map"))
+        mvc.perform(MockMvcRequestBuilders.get(baseUrl+"/map/Map"))
                 .andExpect(status().isNotFound());
     }
 
@@ -87,7 +88,7 @@ public class GameControllerTest {
         Iterator<GameDTO> yo = g.iterator();
         Mockito.when(service.getGamelist()).thenReturn(yo);
 
-        mvc.perform(MockMvcRequestBuilders.get("/map/listMap"))
+        mvc.perform(MockMvcRequestBuilders.get(baseUrl+"/map/listMap"))
                 .andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$[0].name", equalTo("Map")))
@@ -100,7 +101,7 @@ public class GameControllerTest {
     void put_successfully() throws Exception {
         Mockito.when(service.saveGame(Mockito.any())).thenReturn(true);
 
-        mvc.perform(put("/map/save")
+        mvc.perform(put(baseUrl+"/map/save")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
                         {
@@ -125,7 +126,7 @@ public class GameControllerTest {
     void put_unsuccessfully() throws Exception {
         Mockito.when(service.saveGame(Mockito.any())).thenReturn(false);
 
-        mvc.perform(put("/map/save")
+        mvc.perform(put(baseUrl+"/map/save")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                         {

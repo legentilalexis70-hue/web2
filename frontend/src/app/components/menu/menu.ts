@@ -32,10 +32,10 @@ export interface GameDTO {
   }
 
   onMapSelect(value:String){
-    this.mapService.mapName.set("WIP wrong map loaded during dev: "+value);//WIP
+    this.mapService.mapName.set("Map does not exist: "+value);//WIP
     
     lastValueFrom(this.http
-                  .get<any>(`api/v1/public/map/${value}`))//http GET
+                  .get<GameDTO>(`api/v1/public/map/${value}`))//http GET
                   .then(data => {
                     this.mapService.mapName.set("loaded name: "+data.name);//set map name
                     console.log(data.MapGrid);
