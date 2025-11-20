@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import java.util.*;
 
 @RestController
-@RequestMapping("/map")
+@RequestMapping("api/v1/public/map")
 public class GameController {
     @Autowired
     private final GameService service;
@@ -26,12 +26,12 @@ public class GameController {
         this.service = service;
     }
 
-    @PostMapping(path = "save", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @PostMapping(path = "/save", consumes = MediaType.APPLICATION_JSON_VALUE)
     public void create(@RequestBody GameDTO map) {
         this.service.createGame(map);
     }
 
-    @GetMapping(path="{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(path="/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public GameDTO get(@PathVariable("id") String name) throws ResponseStatusException{
         Optional<GameDTO> res=this.service.getGame(name);
         if (res.isPresent()){
@@ -42,12 +42,12 @@ public class GameController {
         }
     }
 
-    @GetMapping(path="listMap", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(path="/listMap", produces = MediaType.APPLICATION_JSON_VALUE)
     public Iterator<GameDTO> getlist(){
         return this.service.getGamelist();
     }
 
-    @PutMapping(path = "save", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @PutMapping(path = "/save", consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Message> save(@RequestBody GameDTO map) {
         boolean finded= this.service.saveGame(map);
         if (finded){
