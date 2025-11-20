@@ -14,6 +14,7 @@ public class GameDTO {
     private String name;
 
     @Convert(converter = MapGridToStringConverter.class)
+    @Column(name = "map_grid", columnDefinition = "CLOB")//CLOB=character large object //"map_grid" because JPA uses snake case
     private List<List<TileDTO>> mapGrid;
     private int score;
     private int turn;
