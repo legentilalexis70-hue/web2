@@ -8,7 +8,7 @@ import { lastValueFrom } from 'rxjs';
 
 export interface GameDTO {
   name: string;
-  MapGrid: Array<Array<TileModel>>;
+  mapgrid: Array<Array<TileModel>>;
   score: Int16Array;
   turn: Int16Array;
 }
@@ -38,7 +38,7 @@ export interface GameDTO {
                   .get<GameDTO>(`api/v1/public/map/${value}`))//http GET
                   .then(data => {
                     this.mapService.mapName.set("loaded name: "+data.name);//set map name
-                    console.log(data.MapGrid);
+                    console.log(data.mapgrid);//ATTRIBUTES MUST BE LOWERCASE (so not "mapGrid")
                   })
                   .catch((err: unknown) => {console.log(err)}
     );
