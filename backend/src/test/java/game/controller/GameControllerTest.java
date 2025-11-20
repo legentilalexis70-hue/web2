@@ -1,6 +1,4 @@
 package game.controller;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import static net.bytebuddy.matcher.ElementMatchers.is;
 import static org.hamcrest.collection.IsCollectionWithSize.hasSize;
@@ -13,10 +11,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import java.util.*;
 
 import game.GameDTO;
-import game.TestUtils;
-import game.TileDTO;
 import game.service.GameService;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,8 +25,6 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
-import javax.persistence.Transient;
-
 @SpringBootTest
 @AutoConfigureMockMvc
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
@@ -39,19 +32,9 @@ public class GameControllerTest {
     @Autowired
     private MockMvc mvc;
 
-    @Autowired
-    private ObjectMapper objectMapper;
-
     @MockBean
     private GameService service;
     String baseUrl="/api/v1/public";
-    @Transient
-    List<List<TileDTO>> tempMap;
-
-    @BeforeEach
-    void setUp() {
-        tempMap = TestUtils.createTestMap(objectMapper);
-    }
 
     @Test
     void createTest() throws Exception {
@@ -79,7 +62,7 @@ public class GameControllerTest {
     @Test
     void get() throws Exception {
         Mockito.when(service.getGame("Map"))
-                .thenReturn(Optional.of(new GameDTO("Map",tempMap,10,10)));
+                .thenReturn(Optional.of(new GameDTO("Map","",10,10)));
 
         mvc.perform(MockMvcRequestBuilders.get(baseUrl+"/map/Map"))
                 .andExpect(status().isOk())
@@ -100,8 +83,8 @@ public class GameControllerTest {
     @Test
     void getList() throws Exception {
         List<GameDTO> g = new  ArrayList<>();
-        g.add(new GameDTO("Map",tempMap,10,10));
-        g.add(new GameDTO("lol",tempMap,15,10));
+        g.add(new GameDTO("Map","",10,10));
+        g.add(new GameDTO("lol","",15,10));
         Iterator<GameDTO> yo = g.iterator();
         Mockito.when(service.getGamelist()).thenReturn(yo);
 
@@ -163,4 +146,6 @@ public class GameControllerTest {
                         }"""))
                 .andExpect(status().isNotFound());
     }
+
+
 }

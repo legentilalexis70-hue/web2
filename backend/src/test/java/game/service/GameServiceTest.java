@@ -2,11 +2,7 @@ package game.service;
 
 import java.util.*;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import game.GameDTO;
-import game.TileDTO;
-import game.TestUtils;
 import game.repository.GameCrudRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -21,6 +17,9 @@ import org.springframework.context.annotation.Import;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.ObjectReader;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 @ExtendWith(SpringExtension.class)
@@ -31,22 +30,18 @@ public class GameServiceTest {
     private GameCrudRepository repository;
 
     @Autowired
-    private ObjectMapper objectMapper;
-
-    @Autowired
     private GameService service;
 
     GameDTO g1;
     GameDTO g2;
     GameDTO g3;
-    List<List<TileDTO>> tempMap;
 
     @BeforeEach
     void setUp() {
-        tempMap = TestUtils.createTestMap(objectMapper);
-        g1 = new GameDTO("Map1",tempMap,10,10);
-        g2 = new GameDTO("Map2",tempMap,15,10);
-        g3 = new GameDTO("Map3",tempMap,10,15);
+        // To adapt
+        g1 = new GameDTO("Map1","",10,10);
+        g2 = new GameDTO("Map2","",15,10);
+        g3 = new GameDTO("Map3","",10,15);
     }
 
    
@@ -84,9 +79,9 @@ public class GameServiceTest {
 
     @Test()
     public void getListTest() {
-        GameDTO gtest_1 = new GameDTO("Map1",tempMap,10,10);
-        GameDTO gtest_2 = new GameDTO("Map2",tempMap,15,10);
-        GameDTO gtest_3 = new GameDTO("Map3",tempMap,10,15);
+        GameDTO gtest_1 = new GameDTO("Map1","",10,10);
+        GameDTO gtest_2 = new GameDTO("Map2","",15,10);
+        GameDTO gtest_3 = new GameDTO("Map3","",10,15);
         List<GameDTO> glist = new ArrayList<>();
         glist.add(g1);
         glist.add(g2);
@@ -97,14 +92,15 @@ public class GameServiceTest {
     }
     @Test()
     public void saveFoundtest() {
-        GameDTO gtest_1 = new GameDTO("Map1",tempMap,10,10);
+        GameDTO gtest_1 = new GameDTO("Map1","",10,10);
         Mockito.when(repository.findById("Map1")).thenReturn(Optional.of(gtest_1));
         assertTrue(service.saveGame(gtest_1));
     }
     @Test()
     public void saveNotFoundtest() {
-        GameDTO gtest_2 = new GameDTO("Map5",tempMap,10,10);
+        GameDTO gtest_2 = new GameDTO("Map5","",10,10);
         Mockito.when(repository.findById("Map5")).thenReturn(Optional.empty());
         assertFalse(service.saveGame(gtest_2));
     }
+
 }

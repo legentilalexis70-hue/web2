@@ -5,51 +5,44 @@ import javax.persistence.Id;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.*;
-import java.util.List;
+
+
 
 
 @Entity
 public class GameDTO {
     @Id
     private String name;
-
-    @Convert(converter = MapGridToStringConverter.class)
-    private List<List<TileDTO>> mapGrid;
+    @Column(columnDefinition = "TEXT")
+    private String MapGrid;
     private int score;
     private int turn;
 
-    public GameDTO(String n, List<List<TileDTO>> m, int s, int t) {
-        this.mapGrid = m;
+    public GameDTO(String n, String map, int s, int t) {
+        this.MapGrid = map;
         this.name = n;
         this.score = s;
         this.turn = t;
     }
 
-    public GameDTO() {}
+    public GameDTO() {
+        this.MapGrid = "";
+        this.name = "";
+        this.score = 0;
+        this.turn = 0;
+    }
 
 
     public String getName(){
         return this.name;
     }
-    public void setName(String name) {
-        this.name = name;
-    }
-    public List<List<TileDTO>> getMapgrid(){
-        return this.mapGrid;
-    }
-    public void setMapgrid(List<List<TileDTO>> mapGrid) {
-        this.mapGrid = mapGrid;
+    public String getMapgrid(){
+        return this.MapGrid;
     }
     public int getScore(){
         return this.score;
     }
-    public void setScore(int score) {
-        this.score = score;
-    }
     public int getTurn(){
         return this.turn;
-    }
-    public void setTurn(int turn) {
-        this.turn = turn;
     }
 }
