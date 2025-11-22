@@ -3,6 +3,7 @@ import { GameService } from '../../services/game-service';
 import { MapService } from '../../services/map-service';
 import { Router } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
+
 import { TileModel } from '../../models/tile-model';
 import { lastValueFrom } from 'rxjs';
 
@@ -19,11 +20,13 @@ export interface GameDTO {
   templateUrl: './menu.html',
   styleUrl: './menu.css'
 })
+
   export class Menu {
   private gameService = inject(GameService);
   private mapService = inject(MapService);
   private router = inject(Router);
   private http = inject(HttpClient);
+
 
   onChange(event: Event){
     const inputElement = event.target as HTMLInputElement;
