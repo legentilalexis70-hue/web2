@@ -44,7 +44,7 @@ import { lastValueFrom } from 'rxjs';
       this.mapService.generateRandomMap()
 
       const gameData: GameDTO = {name: randomName,mapgrid: this.mapService.mapGrid(), score: 0, turn: 42};
-      lastValueFrom(this.http.post("api/v1/public/map/save",gameData)).then(() => {console.log("random map saved as "+randomName)})//NOT POSTING CORRECTLY
+      lastValueFrom(this.http.post("api/v1/public/map/save",gameData)).then(() => {console.log("random map saved as "+randomName)})
     }else{
       lastValueFrom(this.http.get<GameDTO>(`api/v1/public/map/${value}`))//http GET
                     .then(data => {

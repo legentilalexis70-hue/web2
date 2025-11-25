@@ -49,8 +49,8 @@ public class GameController {
 
     @PutMapping(path = "/save", consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Message> save(@RequestBody GameDTO map) {
-        boolean finded= this.service.saveGame(map);
-        if (finded){
+        boolean found= this.service.saveGame(map);
+        if (found){
             return ResponseEntity.ok().build();
         }
         else{
