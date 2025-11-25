@@ -23,3 +23,10 @@ export class TileModel {
         public animal:AnimalType=AnimalType.EMPTY
     ){}
 }
+
+export interface GameDTO {
+    name: string;
+    mapgrid: Array<Array<TileModel>>;
+    score: number;
+    turn: number;
+}
