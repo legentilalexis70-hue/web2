@@ -14,5 +14,5 @@
     </form>
     <p style="color: grey;">Click on a map item to launch the game with.</p>
     <p style="margin: 0 0 0 20px; font-size: 12px;">Player name</p>
-    <input type="text" (change)="onChange($event)">
+    <input type="text" (change)="onChange($event)" [value]="username()">
 </div>

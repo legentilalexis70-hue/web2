@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject, Signal } from '@angular/core';
 import { GameService } from '../../services/game-service';
 import { MapService } from '../../services/map-service';
 import { Router } from '@angular/router';
@@ -15,7 +15,7 @@ import { lastValueFrom } from 'rxjs';
 })
 
   export class Menu {
-  private gameService = inject(GameService);
+  public gameService = inject(GameService);//so the html part can access it
   private mapService = inject(MapService);
   private router = inject(Router);
   private http = inject(HttpClient);
@@ -66,4 +66,8 @@ import { lastValueFrom } from 'rxjs';
     }
     return result;
 }
+
+username: Signal<any> = computed(() => {
+    return this.gameService.username();
+});
 }
