@@ -13,6 +13,7 @@ import { lastValueFrom } from 'rxjs';
   templateUrl: './menu.html',
   styleUrl: './menu.css'
 })
+
   export class Menu {
   private gameService = inject(GameService);
   private mapService = inject(MapService);
