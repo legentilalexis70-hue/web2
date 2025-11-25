@@ -1,5 +1,7 @@
-import { Injectable,signal} from '@angular/core';
-import { TileModel,TileType,AnimalType } from '../models/tile-model';
+import { Injectable, signal } from '@angular/core';
+import { TileModel, TileType, AnimalType } from '../models/tile-model';
+import { AnimalService } from './animal.service';
+
 
 
 @Injectable({
@@ -8,8 +10,20 @@ import { TileModel,TileType,AnimalType } from '../models/tile-model';
 export class MapService {
   nbRows: number = 8;
   nbColumns: number = 8;
-  mapName =signal<String>("defaultMapName");
+  mapName = signal<String>("defaultMapName");
   mapGrid = signal<TileModel[][]>([]);
+
+  // hovered = [i, j] ou null
+  hovered = signal<number[] | null>(null);
+
+  constructor(private animalService: AnimalService) {
+    this.generateDefaultMap();
+  }
+
+  setHovered(i: number | null, j?: number) {
+    if (i === null) this.hovered.set(null);
+    else this.hovered.set([i, j!]);
+  }
 
   generateDefaultMap(): void {//MUST BE CALLED FIRST SO THE TILES BIND TO THE ELEMENT ONCE THEY ARE
     const newGrid: TileModel[][]=[]
@@ -61,5 +75,42 @@ export class MapService {
     }
     this.mapGrid.set(newGrid);
   }
-   
+  computeTileScore(temp:TileModel):number{
+    if (this.animalService.bearClicked()){
+      if (temp.type==TileType.TREE || temp.type==TileType.PLAIN) {
+        return 6;
+      }
+      return 0;
+    }
+    if (this.animalService.fishClicked()){
+      if (temp.type==TileType.WATER){
+        return 8;
+      }
+      return 0;
+    }
+    if (this.animalService.foxClicked()){
+      if (temp.type==TileType.TREE || temp.type==TileType.PLAIN) {
+        return 5;
+      }
+      return 0;
+    }
+    return 0;
+  }
+  computeTileScoreNeighboor(temp:TileModel):number{
+    if (this.animalService.bearClicked()){      
+      if (temp.animal==AnimalType.FISH){
+        return 7;
+      }
+      else if (temp.animal==AnimalType.FOX){
+        return -2;
+      }
+      else if (temp.animal==AnimalType.BEAR){
+        return -5;
+      }
+      else if (temp.type==TileType.TREE){
+        return 4;
+      }
+    }
+    return 0;
+  }
 }

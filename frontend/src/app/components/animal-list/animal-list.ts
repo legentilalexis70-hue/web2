@@ -1,20 +1,18 @@
 import { Component, effect, inject } from '@angular/core';
+import { AnimalService } from '../../services/animal.service';
 import { GameService } from '../../services/game-service';
 
 @Component({
   selector: 'app-animal-list',
-  imports: [],
   templateUrl: './animal-list.html',
   styleUrl: './animal-list.css'
 })
 export class AnimalList {
   private gameService =inject(GameService);
-  nombreours: number = 1;
-  nombrepoissons: number = 0;
-  nombrerenards: number = 0;
-  bearClicked: boolean = false;
-  fishClicked: boolean = false;
-  foxClicked: boolean = false;
+  private animalService = inject(AnimalService);
+  nombreours=1;
+  nombrepoissons=0;
+  nombrerenards=0;
   constructor(){
     setTimeout(()=>{
     effect(()=>{
@@ -23,23 +21,27 @@ export class AnimalList {
       this.nombrepoissons=this.nombrepoissons+1;
       this.nombrerenards=this.nombrerenards+1;
     });},4000);
+    effect(()=>{
+      //let score= this.currentTileScore();
+    });
   }
 
   clickingBear(){
-    this.bearClicked=true;
-    this.fishClicked=false;
-    this.foxClicked=false;
+    this.animalService.setBearClicked(true);
+    this.animalService.setFishClicked(false);
+    this.animalService.setFoxClicked(false);
+    this.nombreours=this.nombreours-1;
   }
 
   clickingFish(){
-    this.fishClicked=true;
-    this.bearClicked=false;
-    this.foxClicked=false;
+    this.animalService.setFishClicked(true);
+    this.animalService.setBearClicked(false);
+    this.animalService.setFoxClicked(false);
   }
 
   clickingFox(){
-    this.foxClicked=true;
-    this.bearClicked=false;
-    this.fishClicked=false;
+    this.animalService.setFoxClicked(true);
+    this.animalService.setBearClicked(false);
+    this.animalService.setFishClicked(false);
   }
 }

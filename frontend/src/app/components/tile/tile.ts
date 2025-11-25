@@ -1,4 +1,4 @@
-import { Component,input,computed,Signal,inject, effect} from '@angular/core';
+import { Component,input,inject, effect, signal} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MapService } from '../../services/map-service';
 import { TileModel,AnimalType } from '../../models/tile-model';
@@ -15,17 +15,18 @@ export class Tile {
   iAngularFor = input.required<number>();//these are NOT the tile coordinates //tiles coordinates stored in tile-model
   jAngularFor = input.required<number>();
   currentSrc:string=""
-  currentTileScore=0;
+  currentTileScore=signal<number>(0);
   tileWidth:number=170//in iso view height is half the width
   tileSpacing:number=2
+  hover = false;
 
-  tilePosition: Signal<any>=computed(() => {//any because it is an object we create, not an exiting type
+  tilePosition(haut:number=0, droite:number=0){//any because it is an object we create, not an exiting type
     return {
       'position': 'absolute',
-      'top': (this.iAngularFor()+this.jAngularFor())*(this.tileWidth/4+this.tileSpacing)+'px',//convert matrix coordinates to isometric ones
-      'left': (-this.iAngularFor()+this.jAngularFor()-1)*(this.tileWidth/2+this.tileSpacing)+'px'//-1 because we want half the (0,0) tile to be in top left of container so we do half a width shift left
+      'top': (this.iAngularFor()+this.jAngularFor()+haut)*(this.tileWidth/4+this.tileSpacing)+'px',//convert matrix coordinates to isometric ones
+      'left': (-this.iAngularFor()+this.jAngularFor()-1+droite)*(this.tileWidth/2+this.tileSpacing)+'px'//-1 because we want half the (0,0) tile to be in top left of container so we do half a width shift left
     }
-  })
+  }
 
   constructor(){
     
@@ -40,9 +41,31 @@ export class Tile {
       }
 
       //CHANGE SCORE
-      this.currentTileScore=temp.tileScore;
+      this.currentTileScore.set(temp.tileScore);//this.mapService.computeTileScore(temp);
 
     })
 
+    effect(() => {
+      const h = this.mapService.hovered(); 
+      let temp:TileModel=this.mapService.mapGrid()[this.iAngularFor()][this.jAngularFor()];
+      if (!h) {
+        this.hover = false;
+        return;
+      }
+      const hi = h[0], hj = h[1];
+      const di = Math.abs(this.iAngularFor() - hi);
+      const dj = Math.abs(this.jAngularFor() - hj);
+      if (Math.max(di, dj) == 0){
+        this.currentTileScore.set(this.mapService.computeTileScore(temp));
+      }
+      else if ((Math.max(di, dj) <= 2)) {
+        this.currentTileScore.set(this.mapService.computeTileScoreNeighboor(temp));
+      }
+      this.hover = (Math.max(di, dj) <= 2) && this.currentTileScore()>0;//hover effect only if tile score >0
+    });
+
   }
+  // handlers appelés depuis le template
+  onMouseEnter() { this.mapService.setHovered(this.iAngularFor(), this.jAngularFor()); }
+  onMouseLeave() { this.mapService.setHovered(null); }
 }
