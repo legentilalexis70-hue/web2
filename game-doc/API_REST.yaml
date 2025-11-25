@@ -65,7 +65,7 @@ components:
         name:
           type: string
           examples: ["testMap"]
-        map:
+        mapGrid:
           type: array
           items:
             type: array
