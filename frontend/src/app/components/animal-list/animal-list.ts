@@ -1,45 +1,56 @@
-import { Component, effect, inject } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
+import { AnimalService } from '../../services/animal.service';
 import { GameService } from '../../services/game-service';
 
 @Component({
   selector: 'app-animal-list',
-  imports: [],
   templateUrl: './animal-list.html',
   styleUrl: './animal-list.css'
 })
 export class AnimalList {
   private gameService =inject(GameService);
-  nombreours: number = 1;
-  nombrepoissons: number = 0;
-  nombrerenards: number = 0;
-  bearClicked: boolean = false;
-  fishClicked: boolean = false;
-  foxClicked: boolean = false;
+  private animalService = inject(AnimalService);
+  showBearImage = signal<boolean>(false);
+  nombreOurs=this.animalService.nombreours;
+  nombrePoissons=this.animalService.nombrepoissons;
+  nombreRenards=this.animalService.nombrerenards;
   constructor(){
-    setTimeout(()=>{
+    let firstRun=true;
     effect(()=>{
+      if (firstRun){
+        firstRun=false;
+        return;
+      }
       this.gameService.turn;
-      this.nombreours=this.nombreours+1;
-      this.nombrepoissons=this.nombrepoissons+1;
-      this.nombrerenards=this.nombrerenards+1;
-    });},4000);
+      this.animalService.incrementAnimals();
+      
+    });
+    effect(()=>{
+      this.gameService.score;
+    });
   }
 
   clickingBear(){
-    this.bearClicked=true;
-    this.fishClicked=false;
-    this.foxClicked=false;
+    if (this.nombreOurs()>0){
+    this.animalService.setBearClicked(true);
+    this.animalService.setFishClicked(false);
+    this.animalService.setFoxClicked(false);
+    }
   }
 
   clickingFish(){
-    this.fishClicked=true;
-    this.bearClicked=false;
-    this.foxClicked=false;
+    if (this.nombrePoissons()>0){
+      this.animalService.setFishClicked(true);
+      this.animalService.setBearClicked(false);
+      this.animalService.setFoxClicked(false);
+    }
   }
 
   clickingFox(){
-    this.foxClicked=true;
-    this.bearClicked=false;
-    this.fishClicked=false;
+    if (this.nombreRenards()>0){
+    this.animalService.setFoxClicked(true);
+    this.animalService.setBearClicked(false);
+    this.animalService.setFishClicked(false);
+    }
   }
 }
