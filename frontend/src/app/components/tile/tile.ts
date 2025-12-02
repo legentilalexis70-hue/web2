@@ -35,9 +35,9 @@ export class Tile {
     effect(()=>{
 
       //CHANGE PICTURE
-      let temp:TileModel=this.mapService.mapGrid()[this.iAngularFor()][this.jAngularFor()];
+      let temp:TileModel=this.mapService.mapGrid()[this.iAngularFor()][this.jAngularFor()];//if we load a map with less than desired dimensions (e.g. 1*1 test map), there will be no tile at (iAngularFor,jAngularFor)
       if (temp.animal==AnimalType.EMPTY){
-        this.currentSrc=temp.type+".svg"
+        this.currentSrc=temp.type+".svg"//if no animal just display terrain
       }else{
         this.currentSrc=temp.animal+".svg"
       }

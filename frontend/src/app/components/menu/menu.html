@@ -5,16 +5,14 @@
             <label>Generate a random map</label>
             <input type="radio" name="mapSelection" (change)="onMapSelect('random')">
         </div>
-        <div>
-            <label>Play with 'map1'</label>
-            <input type="radio" name="mapSelection" (change)="onMapSelect('notRandom')">
-        </div>
-        <div>
-            <label>Play with 'map2'</label>
-            <input type="radio" name="mapSelection" (change)="onMapSelect('notRandom')">
-        </div>
+        @for (element of mapList; track element;) {
+            <div>
+                <label>Play with {{element.name}}</label>
+                <input type="radio" name="mapSelection" (change)="onMapSelect(element.name)">
+            </div>
+        }
     </form>
     <p style="color: grey;">Click on a map item to launch the game with.</p>
     <p style="margin: 0 0 0 20px; font-size: 12px;">Player name</p>
-    <input type="text" (change)="onChange($event)">
+    <input type="text" (change)="onChange($event)" [value]="username()">
 </div>

@@ -1,6 +1,6 @@
 <div class="map">
-    @for (row of rows; track row; let i = $index) {<!--https://angular.fr/template-syntax/for-->
-        @for (col of columns; track col; let j = $index) {
+    @for (i of rows(); track i;) {<!--https://angular.fr/template-syntax/for-->
+        @for (j of columns(); track j;) {
             <app-tile [iAngularFor]="i" [jAngularFor]="j"></app-tile>
             <!--col will contain the actual element from list columns, and i will be its index-->
             <!--[i]="i" assign i value from the loop to the i variable from Tile-->
