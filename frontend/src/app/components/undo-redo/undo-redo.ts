@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { GameService } from '../../services/game-service';
 
 @Component({
   selector: 'app-undo-redo',
@@ -8,10 +8,11 @@ import { Router } from '@angular/router';
   styleUrl: './undo-redo.css'
 })
 export class UndoRedo {
-  private router = inject(Router);
+  private gameService = inject(GameService);
+
 
   endGame(){
-    this.router.navigate(['/menu']);
+    this.gameService.endGame();
   }
 
 }
