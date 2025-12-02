@@ -1,4 +1,3 @@
-<<<<<<< frontend/src/app/services/game-service.ts
 import { inject, Injectable, signal, effect } from '@angular/core';
 import { GameDTO } from '../models/tile-model';
 import { lastValueFrom } from 'rxjs';
@@ -15,7 +14,6 @@ export class GameService {
   turn = signal<number>(0);
   username = signal<String>("defaultUsername");
 
-<<<<<<< frontend/src/app/services/game-service.ts
   private mapService = inject(MapService);
   private router = inject(Router);
   private http = inject(HttpClient)
