@@ -17,9 +17,9 @@ export class Map {
 
   constructor(){
     //this.mapService.generateDefaultMap();
-    //this.mapService.generateRandomMap()
-    setTimeout(()=>{
+    this.mapService.generateRandomMap()
+    //setTimeout(()=>{
       //this.mapService.editTile(new TileModel(5,5,0,TileType.PLAIN,AnimalType.BEAR));
-    }, 3000);//check if display is updated
+    //}, 3000);//check if display is updated
   }
 }

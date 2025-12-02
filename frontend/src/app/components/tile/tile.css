@@ -5,7 +5,6 @@ p{
     margin: 0;
     align-content: center;;
     pointer-events: none;/*so the only way to click the buttons is with their displayed picture*/
-    display: none;/*hide by default*/
 }
 
 img {
@@ -15,15 +14,12 @@ img {
 button{
     background-color: transparent;
     border: none;
-    pointer-events: none;/*so the only way to click the buttons is with their displayed picture*/
+    pointer-events: auto;/*so the only way to click the buttons is with their displayed picture*/
 }
 
+/* tu peux garder l'effet visuel sur img au hover */
 button:hover img {
   filter: brightness(120%);
-}
-
-button:hover p {/*only show when button hovered*/
-  display: block;
 }
 
 @keyframes growAnim {

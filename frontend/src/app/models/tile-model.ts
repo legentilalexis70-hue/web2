@@ -1,3 +1,4 @@
+
 export enum TileType {
   PLAIN = 'plain',
   TREE = 'tree',
