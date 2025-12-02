@@ -14,16 +14,13 @@ img {
 button{
     background-color: transparent;
     border: none;
-    pointer-events: none;/*so the only way to click the buttons is with their displayed picture*/
+    pointer-events: auto;/*so the only way to click the buttons is with their displayed picture*/
 }
 
 /* tu peux garder l'effet visuel sur img au hover */
 button:hover img {
   filter: brightness(120%);
 }
-
-/* retirer button:hover p si tu veux que l'affichage dépende uniquement du signal */
-button:hover p { display: block; }
 
 @keyframes growAnim {
     0% {

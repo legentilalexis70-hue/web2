@@ -2,6 +2,7 @@ import { Component,input,inject, effect, signal} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MapService } from '../../services/map-service';
 import { TileModel,AnimalType } from '../../models/tile-model';
+import { AnimalService } from '../../services/animal.service';
 
 
 @Component({
@@ -12,6 +13,7 @@ import { TileModel,AnimalType } from '../../models/tile-model';
 })
 export class Tile {
   private mapService=inject(MapService);
+  private animalService=inject(AnimalService);
   iAngularFor = input.required<number>();//these are NOT the tile coordinates //tiles coordinates stored in tile-model
   jAngularFor = input.required<number>();
   currentSrc:string=""
@@ -40,7 +42,6 @@ export class Tile {
         this.currentSrc=temp.animal+".svg"
       }
 
-      //CHANGE SCORE
       this.currentTileScore.set(temp.tileScore);//this.mapService.computeTileScore(temp);
 
     })
@@ -58,14 +59,38 @@ export class Tile {
       if (Math.max(di, dj) == 0){
         this.currentTileScore.set(this.mapService.computeTileScore(temp));
       }
-      else if ((Math.max(di, dj) <= 2)) {
-        this.currentTileScore.set(this.mapService.computeTileScoreNeighboor(temp));
+      else if (this.animalService.bearClicked()) {
+        if ((Math.max(di, dj) <= 2)) {
+          this.currentTileScore.set(this.mapService.computeTileScoreNeighboor(temp));
+          temp.tileScore=this.currentTileScore();
+          this.hover = (Math.max(di, dj) <= 2) && this.currentTileScore()>0;
+        }
+        else{
+          this.hover = false;
+        }
       }
-      this.hover = (Math.max(di, dj) <= 2) && this.currentTileScore()>0;//hover effect only if tile score >0
+      else if (this.animalService.fishClicked() || this.animalService.foxClicked()) {
+        if ((Math.max(di, dj) <= 1)) {
+          this.currentTileScore.set(this.mapService.computeTileScoreNeighboor(temp));
+          temp.tileScore=this.currentTileScore();
+          this.hover = (Math.max(di, dj) <= 1) && this.currentTileScore()>0;
+        }
+        else{
+          this.hover = false;
+        }
+      }      
     });
 
   }
-  // handlers appelés depuis le template
-  onMouseEnter() { this.mapService.setHovered(this.iAngularFor(), this.jAngularFor()); }
-  onMouseLeave() { this.mapService.setHovered(null); }
+  onMouseEnter() {
+    this.mapService.setHovered(this.iAngularFor(), this.jAngularFor());
+  }
+  onMouseLeave() {
+    this.mapService.setHovered(null);
+  }
+  positionnementAnimal(){
+    let temp:TileModel=this.mapService.mapGrid()[this.iAngularFor()][this.jAngularFor()];
+    this.mapService.PlaceAnimalOnTile(temp);
+    //this.mapService.updateTotalScore(temp);
+  }
 }

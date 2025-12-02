@@ -1,14 +1,14 @@
-<button>
-        <img class="growAnim" [src]="currentSrc" [ngStyle]="tilePosition(0, 0)" [style.width]="tileWidth + 'px'"><!--ngStyle only applies on the relevant tag-->
+<!--button>
+        <img class="growAnim" [src]="currentSrc" [ngStyle]="tilePosition(0, 0)" [style.width]="tileWidth + 'px'">
         <p [ngStyle]="tilePosition()" [style.width]="tileWidth + 'px'" [style.height]="tileWidth/2 + 'px'">{{currentTileScore()}}</p>
-</button>
+</button-->
 <!--button>
     <ng-container *ngIf="currentTileScore != 0 as hasScore">
         <img class="growAnim" [src]="currentSrc" [ngStyle]="tilePosition(2,0)" [style.width]="tileWidth + 'px'">
         <p [ngStyle]="tilePosition()" [style.width]="tileWidth + 'px'" [style.height]="tileWidth/2 + 'px'">{{currentTileScore}}</p>
     <ng-container>       
 </button-->
-<button (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()" (focus)="onMouseEnter()" (blur)="onMouseLeave()">
+<button (click)="positionnementAnimal()" (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()" (focus)="onMouseEnter()" (blur)="onMouseLeave()">
   <img class="growAnim" [src]="currentSrc" [ngStyle]="tilePosition(0, 0)" [style.width]="tileWidth + 'px'">
   <p *ngIf="hover" [ngStyle]="tilePosition()" [style.width]="tileWidth + 'px'" [style.height]="tileWidth/2 + 'px'">{{currentTileScore()}}</p>
 </button>
