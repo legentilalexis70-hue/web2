@@ -23,4 +23,10 @@ export class Game {
   username: Signal<any> = computed(() => {
     return this.gameService.username();
   });
+
+  onUsernameChange(value: string):void{
+    if(value!=""){
+      this.gameService.username.set(value);
+    }
+  }
 }

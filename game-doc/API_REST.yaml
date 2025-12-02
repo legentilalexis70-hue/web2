@@ -81,16 +81,16 @@ components:
     TileType:
       type: string
       enum:
-        - PLAIN
-        - TREE
-        - WATER
+        - plain
+        - tree
+        - water
     AnimalType:
       type: string
       enum:
-        - EMPTY
-        - BEAR
-        - FISH
-        - FOX
+        - empty
+        - bear
+        - fish
+        - fox
 
     TileModel:
       type: object

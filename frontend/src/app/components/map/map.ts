@@ -1,6 +1,7 @@
-import { Component,inject} from '@angular/core';
+import { Component,computed,inject, Signal} from '@angular/core';
 import { Tile } from '../tile/tile';
 import { MapService } from '../../services/map-service';
+//import { TileModel, TileType,AnimalType } from '../../models/tile-model';
 
 @Component({
   selector: 'app-map',
@@ -11,8 +12,8 @@ import { MapService } from '../../services/map-service';
 export class Map {
   private mapService = inject(MapService);
   
-  rows: number[] = Array(this.mapService.nbRows).fill(0).map((_, i) => i);//list of nb rows incrementing element [0,1,2,...]
-  columns: number[] = Array(this.mapService.nbColumns).fill(0).map((_, i) => i);
+  rows: Signal<any>=computed(() => {return Array(this.mapService.nbRows()).fill(0).map((_, i) => i)})//list of nb rows incrementing element [0,1,2,...]
+  columns: Signal<any>=computed(() => {return Array(this.mapService.nbColumns()).fill(0).map((_, i) => i)})
 
   constructor(){
     //this.mapService.generateDefaultMap();
