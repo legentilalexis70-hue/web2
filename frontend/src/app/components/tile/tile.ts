@@ -91,6 +91,6 @@ export class Tile {
   positionnementAnimal(){
     let temp:TileModel=this.mapService.mapGrid()[this.iAngularFor()][this.jAngularFor()];
     this.mapService.PlaceAnimalOnTile(temp);
-    //this.mapService.updateTotalScore(temp);
+    this.mapService.updateTotalScore(temp);
   }
 }

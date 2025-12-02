@@ -1,6 +1,7 @@
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { TileModel, TileType, AnimalType } from '../models/tile-model';
 import { AnimalService } from './animal.service';
+import { GameService } from './game-service';
 
 
 
@@ -12,6 +13,7 @@ export class MapService {
   nbColumns: number = 8;
   mapName = signal<String>("defaultMapName");
   mapGrid = signal<TileModel[][]>([]);
+  gameService=inject(GameService); 
 
   // hovered = [i, j] ou null
   hovered = signal<number[] | null>(null);
@@ -149,23 +151,25 @@ export class MapService {
     }
     return;
   }
-  /*
-  updateTotalScore(): number {
+  
+  updateTotalScore(temp:TileModel): number {
     const grid = this.mapGrid?.();
     if (!grid) {
-      this.gameService.totalScore.set(0);
+      this.gameService.score.set(0);
       return 0;
     }
     let sum = 0;
-    for (let r = 0; r < grid.length; r++) {
-      for (let c = 0; c < (grid[r]?.length ?? 0); c++) {
+    const rMin = Math.max(0, temp.i - 2);
+    const rMax = Math.min(this.nbRows - 1, temp.i + 3);
+    const cMin = Math.max(0, temp.j - 2);
+    const cMax = Math.min(this.nbColumns - 1, temp.j + 3);
+    for (let r = rMin; r < rMax; r++) {
+      for (let c = cMin; c < cMax; c++) {
         const cell = grid[r][c];
         if (cell && typeof cell.tileScore === 'number') sum += cell.tileScore;
       }
     }
-    this.totalScore.set(sum);
+    this.gameService.score.set(sum+this.gameService.score());
     return sum;
-  }
-    */
-  
+  }  
 }
