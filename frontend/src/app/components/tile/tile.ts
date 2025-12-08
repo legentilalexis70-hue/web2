@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { MapService } from '../../services/map-service';
 import { TileModel,AnimalType } from '../../models/tile-model';
 import { AnimalService } from '../../services/animal.service';
+import { GameService } from '../../services/game-service';
 import { InteractoModule } from 'interacto-angular';
 import { PartialPointOrTouchTypedBinder } from 'interacto';
 import { MapCommand } from '../../commands/mapCommand';
@@ -17,6 +18,8 @@ import { MapCommand } from '../../commands/mapCommand';
 export class Tile{
   private mapService=inject(MapService);
   private animalService=inject(AnimalService);
+  private gameService=inject(GameService);
+  //input properties
   iAngularFor = input.required<number>();//these are NOT the tile coordinates //tiles coordinates stored in tile-model
   jAngularFor = input.required<number>();
   currentSrc:string=""
@@ -60,6 +63,7 @@ export class Tile{
       const dj = Math.abs(this.jAngularFor() - hj);
       if (Math.max(di, dj) == 0){
         this.currentTileScore.set(this.mapService.computeTileScore(temp));
+        temp.tileScore=this.currentTileScore();
       }
       else if (this.animalService.bearClicked()) {
         if ((Math.max(di, dj) <= 2)) {
@@ -68,6 +72,7 @@ export class Tile{
           this.hover = (Math.max(di, dj) <= 2) && this.currentTileScore()>0;
         }
         else{
+          temp.tileScore=0;
           this.hover = false;
         }
       }
@@ -78,6 +83,7 @@ export class Tile{
           this.hover = (Math.max(di, dj) <= 1) && this.currentTileScore()>0;
         }
         else{
+          temp.tileScore=0;
           this.hover = false;
         }
       }      
@@ -93,8 +99,13 @@ export class Tile{
   }
   positionnementAnimal(){
     let temp:TileModel=this.mapService.mapGrid()[this.iAngularFor()][this.jAngularFor()];
-    this.mapService.PlaceAnimalOnTile(temp);
-    //this.mapService.updateTotalScore(temp);
+    if (temp.animal==AnimalType.EMPTY){
+      this.gameService.PlaceAnimalOnTile(temp);
+      if (temp.animal!=AnimalType.EMPTY){
+        this.currentSrc=temp.animal+".svg";
+      } 
+    } 
+      
   }
 
   //##### INTERACTO #####
