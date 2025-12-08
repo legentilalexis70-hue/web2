@@ -1,8 +1,7 @@
 
-import { Injectable,inject, signal } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { TileModel, TileType, AnimalType, GameDTO } from '../models/tile-model';
 import { AnimalService } from './animal.service';
-import { GameService } from './game-service';
 
 @Injectable({
   providedIn: 'root'
@@ -11,8 +10,7 @@ export class MapService {
   nbRows = signal<number>(8);
   nbColumns = signal<number>(8);
   mapName =signal<String>("defaultMapName");
-  mapGrid = signal<TileModel[][]>([]);
-  gameService=inject(GameService); 
+  mapGrid = signal<TileModel[][]>([]); 
 
   // hovered = [i, j] ou null
   hovered = signal<number[] | null>(null);
@@ -134,60 +132,25 @@ export class MapService {
         return 4;
       }
     }
-    else if (this.animalService.fishClicked()){      
-      if (temp.type==TileType.WATER){
+    else if (this.animalService.fishClicked()){   
+      if (temp.animal==AnimalType.FISH){
+        return -2;
+      }   
+      else if (temp.type==TileType.WATER){
         return 5;
       }
-      else if (temp.animal==AnimalType.FISH){
+    }else if (this.animalService.foxClicked()){
+      if (temp.animal==AnimalType.FOX){
         return -2;
       }
-    }else if (this.animalService.foxClicked()){
-       if (temp.type==TileType.PLAIN){
+      else if (temp.type==TileType.PLAIN){
         return 7;
       }
-      else if (temp.animal==AnimalType.FOX){
-        return -2;
-      }
+      
     }             
     return 0;
   }
-  PlaceAnimalOnTile(temp:TileModel):void{
-    if (this.animalService.bearClicked() && temp.animal==AnimalType.EMPTY && (temp.type==TileType.PLAIN || temp.type==TileType.TREE)){
-      this.animalService.decrementOurs();
-      this.animalService.setBearClicked(false);
-      temp.animal=AnimalType.BEAR;
-    }
-    else if (this.animalService.fishClicked() && temp.animal==AnimalType.EMPTY && temp.type==TileType.WATER){
-      this.animalService.decrementPoissons();
-      this.animalService.setFishClicked(false);
-      temp.animal=AnimalType.FISH;
-    }
-    else if (this.animalService.foxClicked() && temp.animal==AnimalType.EMPTY && (temp.type==TileType.PLAIN || temp.type==TileType.TREE)){
-      this.animalService.decrementRenards();
-      this.animalService.setFoxClicked(false);
-      temp.animal=AnimalType.FOX;
-    }
-    return;
-  }
   
-  updateTotalScore(temp:TileModel): number {
-    const grid = this.mapGrid?.();
-    if (!grid) {
-      this.gameService.score.set(0);
-      return 0;
-    }
-    let sum = 0;
-    const rMin = Math.max(0, temp.i - 2);
-    const rMax = Math.min(this.nbRows() - 1, temp.i + 3);
-    const cMin = Math.max(0, temp.j - 2);
-    const cMax = Math.min(this.nbColumns() - 1, temp.j + 3);
-    for (let r = rMin; r < rMax; r++) {
-      for (let c = cMin; c < cMax; c++) {
-        const cell = grid[r][c];
-        if (cell && typeof cell.tileScore === 'number') sum += cell.tileScore;
-      }
-    }
-    this.gameService.score.set(sum+this.gameService.score());
-    return sum;
-  }  
+  
+   
 }
