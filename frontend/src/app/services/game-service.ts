@@ -26,6 +26,7 @@ export class GameService {
     effect(() => {
       // Cette ligne s'exécutera à chaque fois que score change
       const currentScore = this.score();
+      const previous= this.turn();
       let s = 0;
       let i = 0;
       while (s<=currentScore) {
@@ -34,6 +35,11 @@ export class GameService {
       }
       this.turn.set(i);
       this.maxScore.set(s);
+      // On calcule la différence de tour afin de savoir coombien d'animaux on doit incrémenter
+      const j = i - previous;
+      for (let k = 0; k < j; k++) {
+        this.animalService.incrementAnimals();
+      }
       this.previousMaxScore.set(s-8*i);
   });
   }
