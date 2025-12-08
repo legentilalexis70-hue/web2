@@ -3,15 +3,18 @@ import { CommonModule } from '@angular/common';
 import { MapService } from '../../services/map-service';
 import { TileModel,AnimalType } from '../../models/tile-model';
 import { AnimalService } from '../../services/animal.service';
+import { InteractoModule } from 'interacto-angular';
+import { PartialPointOrTouchTypedBinder } from 'interacto';
+import { MapCommand } from '../../commands/mapCommand';
 
 
 @Component({
   selector: 'app-tile',
-  imports: [CommonModule],
+  imports: [CommonModule, InteractoModule],
   templateUrl: './tile.html',
   styleUrl: './tile.css'
 })
-export class Tile {
+export class Tile{
   private mapService=inject(MapService);
   private animalService=inject(AnimalService);
   iAngularFor = input.required<number>();//these are NOT the tile coordinates //tiles coordinates stored in tile-model
@@ -31,7 +34,6 @@ export class Tile {
   }
 
   constructor(){
-    
     effect(()=>{
 
       //CHANGE PICTURE
@@ -82,6 +84,7 @@ export class Tile {
     });
 
   }
+
   onMouseEnter() {
     this.mapService.setHovered(this.iAngularFor(), this.jAngularFor());
   }
@@ -93,4 +96,12 @@ export class Tile {
     this.mapService.PlaceAnimalOnTile(temp);
     //this.mapService.updateTotalScore(temp);
   }
+
+  //##### INTERACTO #####
+  interactoClick(binder:PartialPointOrTouchTypedBinder): void{
+    console.log("test function");
+    binder
+    binder.toProduce(() => new MapCommand(this.mapService)).bind();
+  }
+
 }
