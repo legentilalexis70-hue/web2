@@ -1,11 +1,11 @@
-import { Component,input,inject, effect, signal} from '@angular/core';
+import { Component,input,inject, effect, signal, ElementRef, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MapService } from '../../services/map-service';
 import { TileModel,AnimalType } from '../../models/tile-model';
 import { AnimalService } from '../../services/animal.service';
 import { GameService } from '../../services/game-service';
 import { InteractoModule } from 'interacto-angular';
-import { PartialPointOrTouchTypedBinder } from 'interacto';
+import { Bindings, UndoHistory } from 'interacto';
 import { MapCommand } from '../../commands/mapCommand';
 
 
@@ -16,10 +16,14 @@ import { MapCommand } from '../../commands/mapCommand';
   styleUrl: './tile.css'
 })
 export class Tile{
+  @ViewChild("tile")
+  private tileElement!: ElementRef<HTMLButtonElement>;
+
+
   private mapService=inject(MapService);
   private animalService=inject(AnimalService);
+  private bindings = inject(Bindings<UndoHistory>);
   private gameService=inject(GameService);
-  //input properties
   iAngularFor = input.required<number>();//these are NOT the tile coordinates //tiles coordinates stored in tile-model
   jAngularFor = input.required<number>();
   currentSrc:string=""
@@ -37,6 +41,7 @@ export class Tile{
   }
 
   constructor(){
+    
     effect(()=>{
 
       //CHANGE PICTURE
@@ -108,11 +113,8 @@ export class Tile{
       
   }
 
-  //##### INTERACTO #####
-  interactoClick(binder:PartialPointOrTouchTypedBinder): void{
-    console.log("test function");
-    binder
-    binder.toProduce(() => new MapCommand(this.mapService)).bind();
+  ngAfterViewInit(): void {
+    this.bindings.clickBinder().toProduce(()=>new MapCommand(this.mapService)).onDynamic(this.tileElement).when(()=>true).bind();
   }
 
 }
