@@ -18,7 +18,7 @@ export interface Memento {
   nombrerenards: number;
 }
 
-const createDefaultMemento = (): Memento => ({//default values
+export const createDefaultMemento = (): Memento => ({//default values
   mapGrid: [],
   score: 0,
   maxScore: 0,
@@ -28,8 +28,8 @@ const createDefaultMemento = (): Memento => ({//default values
   fishClicked: false,
   foxClicked: false,
   nombreours: 0,
-  nombrepoissons: 0,
-  nombrerenards: 0
+  nombrepoissons: -1,
+  nombrerenards: -1
 });
 
 export class MapCommand extends UndoableCommand{

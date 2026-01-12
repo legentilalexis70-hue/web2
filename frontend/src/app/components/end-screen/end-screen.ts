@@ -1,6 +1,7 @@
 import { Component, computed, inject, Signal } from '@angular/core';
 import { GameService } from '../../services/game-service';
 import { AnimalService } from '../../services/animal.service';
+import { UndoHistory } from 'interacto';
 
 @Component({
   selector: 'app-end-screen',
@@ -11,9 +12,10 @@ import { AnimalService } from '../../services/animal.service';
 export class EndScreen {
   private gameService = inject(GameService);
   private animalService = inject(AnimalService);
+  private undoHistory = inject(UndoHistory);
 
   isVisible: Signal<any> = computed(() => {
-    return this.animalService.nombreours()==0 && this.animalService.nombrepoissons()==0 && this.animalService.nombrerenards()==0;
+    return this.gameService.endGameClicked() || (this.animalService.nombreours()==0 && this.animalService.nombrepoissons()==0 && this.animalService.nombrerenards()==0);
   });
 
   username: Signal<any> = computed(() => {
@@ -25,7 +27,7 @@ export class EndScreen {
   });
 
   menu(){
-    this.gameService.endGame()
+    this.undoHistory.clear();
+    this.gameService.endGame();
   }
-
 }

@@ -21,7 +21,7 @@ export class UndoRedo {
   }
 
   endGame(){
-    this.gameService.endGame();
+    this.gameService.endGameClicked.set(true);
   }
 
 }

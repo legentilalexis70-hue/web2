@@ -1,7 +1,9 @@
-@if (isVisible()){
+@if (isVisible()) {
+  <div id="blockClicks">
     <div class="container">
-        <p style="font-size: 30px;">end game {{username()}}!</p>
-        <p style="font-size: 20px;">Score: {{score()}}</p>
-        <button (click)="menu()" style="width: 100px;">Menu</button>
+      <p style="font-size: 30px;">end game {{username()}}!</p>
+      <p style="font-size: 20px;">Score: {{score()}}</p>
+      <button (click)="menu()" style="width: 100px; font-size: 16px;">Menu</button>
     </div>
+  </div>
 }
