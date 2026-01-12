@@ -36,7 +36,8 @@ export class Tile{
     return {
       'position': 'absolute',
       'top': (this.iAngularFor()+this.jAngularFor()+haut)*(this.tileWidth/4+this.tileSpacing)+'px',//convert matrix coordinates to isometric ones
-      'left': (-this.iAngularFor()+this.jAngularFor()-1+droite)*(this.tileWidth/2+this.tileSpacing)+'px'//-1 because we want half the (0,0) tile to be in top left of container so we do half a width shift left
+      'left': (-this.iAngularFor()+this.jAngularFor()-1+droite)*(this.tileWidth/2+this.tileSpacing)+'px',//-1 because we want half the (0,0) tile to be in top left of container so we do half a width shift left
+      'clip-path': 'polygon(50% 0%, 100% 40%, 100% 60%, 50% 100%, 0% 60%, 0% 40%)'//custom button hitbox because else the tile selection is bad (we can select the 2 tiles under the hovered one if cursor on the bottom half)
     }
   }
 
