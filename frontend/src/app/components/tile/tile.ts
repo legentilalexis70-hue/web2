@@ -1,12 +1,12 @@
 import { Component,input,inject, effect, signal, ElementRef, ViewChild} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MapService } from '../../services/map-service';
-import { TileModel,AnimalType } from '../../models/tile-model';
+import { TileModel,AnimalType, TileType } from '../../models/tile-model';
 import { AnimalService } from '../../services/animal.service';
-import { GameService } from '../../services/game-service';
 import { InteractoModule } from 'interacto-angular';
 import { Bindings, UndoHistory } from 'interacto';
 import { MapCommand } from '../../commands/mapCommand';
+import { GameService } from '../../services/game-service';
 
 
 @Component({
@@ -21,9 +21,9 @@ export class Tile{
 
 
   private mapService=inject(MapService);
+  private gameService=inject(GameService);
   private animalService=inject(AnimalService);
   private bindings = inject(Bindings<UndoHistory>);
-  private gameService=inject(GameService);
   iAngularFor = input.required<number>();//these are NOT the tile coordinates //tiles coordinates stored in tile-model
   jAngularFor = input.required<number>();
   currentSrc:string=""
@@ -102,19 +102,17 @@ export class Tile{
   onMouseLeave() {
     this.mapService.setHovered(null);
   }
-  positionnementAnimal(){
-    let temp:TileModel=this.mapService.mapGrid()[this.iAngularFor()][this.jAngularFor()];
-    if (temp.animal==AnimalType.EMPTY){
-      this.gameService.PlaceAnimalOnTile(temp);
-      if (temp.animal!=AnimalType.EMPTY){
-        this.currentSrc=temp.animal+".svg";
-      } 
-    } 
-      
-  }
 
   ngAfterViewInit(): void {
-    this.bindings.clickBinder().toProduce(()=>new MapCommand(this.mapService)).onDynamic(this.tileElement).when(()=>true).bind();
+    this.bindings.clickBinder().toProduce(()=>new MapCommand(this.mapService,this.gameService,this.animalService,this.iAngularFor(),this.jAngularFor())).onDynamic(this.tileElement).when(()=>{
+      let temp:TileModel=this.mapService.mapGrid()[this.iAngularFor()][this.jAngularFor()];
+      return temp.animal==AnimalType.EMPTY &&(//spawn conditions
+      (this.animalService.bearClicked() && (temp.type==TileType.PLAIN || temp.type==TileType.TREE))
+      ||(this.animalService.fishClicked() && temp.type==TileType.WATER)
+      ||(this.animalService.foxClicked() && (temp.type==TileType.PLAIN || temp.type==TileType.TREE))
+      )
+    }
+    ).bind();
   }
 
 }

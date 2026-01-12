@@ -1,5 +1,5 @@
 import { inject, Injectable, signal, effect } from '@angular/core';
-import { AnimalType, GameDTO, TileModel, TileType } from '../models/tile-model';
+import { AnimalType, GameDTO, TileModel } from '../models/tile-model';
 import { lastValueFrom } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { MapService } from './map-service';
@@ -79,26 +79,28 @@ export class GameService {
     }
     return sum;
   } 
-  PlaceAnimalOnTile(temp:TileModel):void{
-    if (this.animalService.bearClicked() && temp.animal==AnimalType.EMPTY && (temp.type==TileType.PLAIN || temp.type==TileType.TREE)){
+
+  PlaceAnimalOnTile(temp:TileModel):void{//spawn conditions already set in the clickbinder
+    if (this.animalService.bearClicked()){
       this.updateTotalScore();
       this.animalService.decrementOurs();
       this.animalService.setBearClicked(false);
+      this.mapService.editTile(new TileModel(temp.i,temp.j,temp.tileScore,temp.type,AnimalType.BEAR));
       temp.animal=AnimalType.BEAR;
       return;
     }
-    else if (this.animalService.fishClicked() && temp.animal==AnimalType.EMPTY && temp.type==TileType.WATER){
+    else if (this.animalService.fishClicked()){
       this.updateTotalScore();
       this.animalService.decrementPoissons();
       this.animalService.setFishClicked(false);
-      temp.animal=AnimalType.FISH;
+      this.mapService.editTile(new TileModel(temp.i,temp.j,temp.tileScore,temp.type,AnimalType.FISH));
       return;
     }
-    else if (this.animalService.foxClicked() && temp.animal==AnimalType.EMPTY && (temp.type==TileType.PLAIN || temp.type==TileType.TREE)){
+    else if (this.animalService.foxClicked()){
       this.updateTotalScore();
       this.animalService.decrementRenards();
       this.animalService.setFoxClicked(false);
-      temp.animal=AnimalType.FOX;
+      this.mapService.editTile(new TileModel(temp.i,temp.j,temp.tileScore,temp.type,AnimalType.FOX));
       return;
     }
     return;
