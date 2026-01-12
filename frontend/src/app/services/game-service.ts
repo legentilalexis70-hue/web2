@@ -84,7 +84,6 @@ export class GameService {
     if (this.animalService.bearClicked()){
       this.updateTotalScore();
       this.animalService.decrementOurs();
-      this.animalService.setBearClicked(false);
       this.mapService.editTile(new TileModel(temp.i,temp.j,temp.tileScore,temp.type,AnimalType.BEAR));
       temp.animal=AnimalType.BEAR;
       return;
@@ -92,14 +91,12 @@ export class GameService {
     else if (this.animalService.fishClicked()){
       this.updateTotalScore();
       this.animalService.decrementPoissons();
-      this.animalService.setFishClicked(false);
       this.mapService.editTile(new TileModel(temp.i,temp.j,temp.tileScore,temp.type,AnimalType.FISH));
       return;
     }
     else if (this.animalService.foxClicked()){
       this.updateTotalScore();
       this.animalService.decrementRenards();
-      this.animalService.setFoxClicked(false);
       this.mapService.editTile(new TileModel(temp.i,temp.j,temp.tileScore,temp.type,AnimalType.FOX));
       return;
     }

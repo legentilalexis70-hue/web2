@@ -5,10 +5,11 @@ import { UndoRedo } from '../undo-redo/undo-redo';
 import {AnimalList} from '../animal-list/animal-list';
 import { MapService } from '../../services/map-service';
 import { GameService } from '../../services/game-service';
+import { SelectedAnimal } from '../selected-animal/selected-animal';
 
 @Component({
   selector: 'app-game',
-  imports: [Map, CircularProgressBar, AnimalList, UndoRedo],
+  imports: [Map, CircularProgressBar, AnimalList, SelectedAnimal, UndoRedo],
   templateUrl: './game.html',
   styleUrl: './game.css'
 })

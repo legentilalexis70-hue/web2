@@ -32,25 +32,19 @@ export class AnimalList {
 
   clickingBear(){
     if (this.nombreOurs()>0){
-    this.animalService.setBearClicked(true);
-    this.animalService.setFishClicked(false);
-    this.animalService.setFoxClicked(false);
+    this.animalService.selectBear();
     }
   }
 
   clickingFish(){
     if (this.nombrePoissons()>0){
-      this.animalService.setFishClicked(true);
-      this.animalService.setBearClicked(false);
-      this.animalService.setFoxClicked(false);
+      this.animalService.selectFish();
     }
   }
 
   clickingFox(){
     if (this.nombreRenards()>0){
-    this.animalService.setFoxClicked(true);
-    this.animalService.setBearClicked(false);
-    this.animalService.setFishClicked(false);
+    this.animalService.selectFox();
     }
   }
 }

@@ -1,0 +1,7 @@
+.container {
+  position: absolute;
+  bottom: 20%;
+  right: 3%;
+  display: flex;
+  width: fit-content;
+}
