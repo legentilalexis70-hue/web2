@@ -11,7 +11,7 @@ export class CircularProgressBar {
   private gameService=inject(GameService);
 
   progressPercentage:Signal<any>=computed(() => {
-    return ((this.gameService.score()/this.gameService.maxScore())*100)+"%";
+    return ((this.gameService.score()-this.gameService.previousMaxScore())/(this.gameService.maxScore()-this.gameService.previousMaxScore())*100)+"%";
   });
 
   text:Signal<any>=computed(() => {

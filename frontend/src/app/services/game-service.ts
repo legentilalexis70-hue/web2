@@ -1,9 +1,10 @@
 import { inject, Injectable, signal, effect } from '@angular/core';
-import { GameDTO } from '../models/tile-model';
+import { AnimalType, GameDTO, TileModel, TileType } from '../models/tile-model';
 import { lastValueFrom } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { MapService } from './map-service';
 import { Router } from '@angular/router';
+import { AnimalService } from './animal.service';
 
 @Injectable({
   providedIn: 'root'
@@ -11,17 +12,21 @@ import { Router } from '@angular/router';
 export class GameService {
   score = signal<number>(0);
   maxScore = signal<number>(0);
+  previousMaxScore = signal<number>(0);
   turn = signal<number>(0);
   username = signal<String>("defaultUsername");
 
   private mapService = inject(MapService);
+  private animalService = inject(AnimalService);
   private router = inject(Router);
-  private http = inject(HttpClient)
+  private http = inject(HttpClient);
+
 
   constructor() {
     effect(() => {
       // Cette ligne s'exécutera à chaque fois que score change
       const currentScore = this.score();
+      const previous= this.turn();
       let s = 0;
       let i = 0;
       while (s<=currentScore) {
@@ -30,6 +35,12 @@ export class GameService {
       }
       this.turn.set(i);
       this.maxScore.set(s);
+      // On calcule la différence de tour afin de savoir coombien d'animaux on doit incrémenter
+      const j = i - previous;
+      for (let k = 0; k < j; k++) {
+        this.animalService.incrementAnimals();
+      }
+      this.previousMaxScore.set(s-8*i);
   });
   }
 
@@ -38,5 +49,58 @@ export class GameService {
     lastValueFrom(this.http.put("api/v1/public/map/save",gameData)).then(() => {console.log("random map updated as "+this.username())});
 
     this.router.navigate(['/menu']);
+  }
+
+  updateTotalScore(): number {
+    const grid = this.mapService.mapGrid?.();
+    if (!grid) {
+      this.score.set(0);
+      return 0;
+    }
+    let sum = 0;
+    /*
+    const rMin = Math.max(0, temp.i - 3);
+    const rMax = Math.min(this.mapService.nbRows() - 1, temp.i + 3);
+    const cMin = Math.max(0, temp.j - 3);
+    const cMax = Math.min(this.mapService.nbColumns() - 1, temp.j + 3);
+    for (let r = rMin; r < rMax; r++) {
+      for (let c = cMin; c < cMax; c++) {
+        const cell = grid[r][c];
+        if (cell && typeof cell.tileScore === 'number') sum += cell.tileScore;
+      }
+    }
+      */
+    if (this.animalService.bearClicked() || this.animalService.foxClicked() || this.animalService.fishClicked()) {
+      grid.forEach(row => {
+        row.forEach(tile => {
+          if (tile.tileScore != 0) { sum += tile.tileScore; }
+        })});
+      this.score.set(sum+this.score());
+    }
+    return sum;
+  } 
+  PlaceAnimalOnTile(temp:TileModel):void{
+    if (this.animalService.bearClicked() && temp.animal==AnimalType.EMPTY && (temp.type==TileType.PLAIN || temp.type==TileType.TREE)){
+      this.updateTotalScore();
+      this.animalService.decrementOurs();
+      this.animalService.setBearClicked(false);
+      temp.animal=AnimalType.BEAR;
+      return;
+    }
+    else if (this.animalService.fishClicked() && temp.animal==AnimalType.EMPTY && temp.type==TileType.WATER){
+      this.updateTotalScore();
+      this.animalService.decrementPoissons();
+      this.animalService.setFishClicked(false);
+      temp.animal=AnimalType.FISH;
+      return;
+    }
+    else if (this.animalService.foxClicked() && temp.animal==AnimalType.EMPTY && (temp.type==TileType.PLAIN || temp.type==TileType.TREE)){
+      this.updateTotalScore();
+      this.animalService.decrementRenards();
+      this.animalService.setFoxClicked(false);
+      temp.animal=AnimalType.FOX;
+      return;
+    }
+    return;
   }
 }
