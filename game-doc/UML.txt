@@ -1,29 +1,59 @@
 @startuml
 
 class Game {
-  + score: int
-  + turn: int
-  + endgame()
 }
 class Map{
-  + name:String
+  + rows:int
+  + columns:int
 }
-class MapService{
-+ nbRows:int<<constant>>=8
-+ nbColumns:int<<constant>>=8
-+ mapGrid: signal<TileModel[][]>
-  + generateRandomMap()
-  + getTileAtPosition()
-  + saveGrid()
-  + loadGrid()
-  + displayGains()
-  + placer()
-  + chooseAnimal()
+class MapService {
+    + nbRows: int
+    + nbColumns: int
+    + mapName: string
+    + mapGrid: TileModel[][]
+    + generateDefaultMap()
+    + generateRandomMap()
+    + loadMapFromBackend(data: GameDTO)
+    + editTile(tileModel: TileModel)
+    + computeTileScore(temp: TileModel)
+    + computeTileScoreNeighboor(temp: TileModel)
+  }
+class GameService {
+    + score: int
+    + maxScore: int
+    + previousMaxScore: int
+    + turn: int
+    + username: string
+    + endGame()
+    + updateTotalScore()
+    + PlaceAnimalOnTile(temp: TileModel)
+    + newGame()
 }
-class TileModel{
-  + i: int
-  + j: int
+class AnimalService {
+    + bearClicked: boolean
+    + fishClicked: boolean
+    + foxClicked: boolean
+    + nombreours: int
+    + nombrepoissons: int
+    + nombrerenards: int
+  
+    + deselectAll()
+    + selectBear()
+    + selectFish()
+    + selectFox()
+    + incrementAnimals()
+    + decrementOurs()
+    + decrementPoissons()
+    + decrementRenards()
 }
+class TileModel {
+    + i: number
+    + j: number
+    + tileScore: number
+    + type: TileType
+    + animal: AnimalType
+    + constructor(i, j, tileScore, type, animal)
+  }
 
 class TileType<<enumeration>>{
   Plain
@@ -37,21 +67,26 @@ class AnimalType<<enumeration>>{
   Fish
   Fox
 }
+interface GameDTO {
+    + name: string
+    + mapgrid: TileModel[][]
+    + score: int
+    + turn: int
+  }
 
 TileModel <-- TileType
 TileModel <-- AnimalType
+MapService <-- GameDTO
 
-Map "1" *-- "*" TileModel:tiles
+MapService "1" *-- "*" TileModel:tiles
 
-class Player{
- + name: String
-}
-
-
-Game  o-- "1" Player:player
 Game o-- "1" Map:map
 
 
-Map ..> MapService : uses
+Map ..> MapService: updated by
+Game ..> GameService: uses
+GameService ..> AnimalService: checks
+GameService ..> MapService: checks
+
 
 @enduml
